@@ -508,6 +508,22 @@ impl DockTree {
         }
     }
 
+    /// Deactivate (collapse) the active tab in `leaf`, setting it to None.
+    pub fn deactivate(&mut self, leaf: NodeId) {
+        if let Some(DockNode::Leaf(l)) = self.nodes.get_mut(&leaf) {
+            l.active = None;
+        }
+    }
+
+    /// Returns the active tab id in `leaf`, or `None` if collapsed.
+    pub fn active_tab(&self, leaf: NodeId) -> Option<TabId> {
+        if let Some(DockNode::Leaf(l)) = self.nodes.get(&leaf) {
+            l.active
+        } else {
+            None
+        }
+    }
+
     /// Move `tab` out of its current leaf and into `to` as the active
     /// tab. If the source leaf becomes empty (and isn't persistent), it
     /// is removed and the tree simplified. No-op if `tab` isn't in the

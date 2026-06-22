@@ -135,7 +135,12 @@ pub fn handle_sidebar_icon_clicks(
             continue;
         };
 
-        tree.set_active(binding.0, icon.tab_id);
+        // VS Code-style toggle: clicking the already-active icon collapses the panel.
+        if tree.active_tab(binding.0) == Some(icon.tab_id) {
+            tree.deactivate(binding.0);
+        } else {
+            tree.set_active(binding.0, icon.tab_id);
+        }
     }
 }
 
