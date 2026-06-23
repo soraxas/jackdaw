@@ -558,7 +558,14 @@ fn spawn_layout(
     icon_font: Res<jackdaw_feathers::icons::IconFont>,
     editor_font: Res<jackdaw_feathers::icons::EditorFont>,
 ) {
-    commands.spawn((Camera2d, EditorEntity));
+    commands.spawn((
+        Camera2d,
+        Camera {
+            order: 50,
+            ..default()
+        },
+        EditorEntity,
+    ));
     commands.spawn(layout::editor_layout(&icon_font, &editor_font));
 }
 

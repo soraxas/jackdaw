@@ -38,6 +38,7 @@ default-run = "jackdaw"
 [features]
 default = []
 hot-reload = ["dep:bevy_simple_subsecond_system"]
+reflect_functions = ["bevy/reflect_functions"]
 # Experimental dylib-based extension flow. Enables Bevy's
 # `dynamic_linking` plus jackdaw's `bevy_dylib`-style facade so
 # the editor and every loaded extension share one compiled copy
@@ -135,12 +136,25 @@ image.workspace = true
 jackdaw_localization = { version = "0.4.1", path = "crates/jackdaw_localization" }
 
 [workspace.dependencies]
-bevy = { version = "0.18", features = [
+# NOTE (fork): a downstream consumer path-depends on jackdaw's UI crates
+# (feathers/widgets/panels) and compiles them for wasm32-unknown-unknown. Cargo
+# unions bevy's feature set across the whole graph, so anything enabled here
+# leaks into that wasm build. Upstream jackdaw left `default-features = true`
+# (+ file_watcher, bevy_remote, debug), which drags in bevy's native std-async
+# path (`bevy_asset/bevy_tasks → async-io → polling/errno`) — none of which
+# compile for wasm. We therefore mirror a curated, wasm-safe feature set and add
+# only the pure-reflect extras the editor UI needs. The standalone jackdaw
+# editor isn't built here; if it ever is, gate the native-only features
+# (file_watcher/bevy_remote/debug) behind a native cargo feature.
+bevy = { version = "0.18", default-features = false, features = [
+    "3d",
+    "ui",
     "experimental_bevy_feathers",
+    "https",
+    "web_asset_cache",
+    "jpeg",
+    "webp",
     "serialize",
-    "debug",
-    "bevy_remote",
-    "file_watcher",
     "reflect_documentation",
 ] }
 jackdaw_jsn = { version = "0.4.1", path = "crates/jackdaw_jsn" }

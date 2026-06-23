@@ -231,6 +231,17 @@ pub(crate) fn spawn_reflected_fields(
                 .unwrap_or_else(|| "(opaque)".to_string());
             spawn_text_row(commands, parent, &label, depth);
         }
+        #[cfg(feature = "reflect_functions")]
+        ReflectRef::Function(_) => {
+            let label = reflected
+                .get_represented_type_info()
+                .map(|info| {
+                    let path = info.type_path_table().short_path();
+                    format!("<{path}>")
+                })
+                .unwrap_or_else(|| "(opaque)".to_string());
+            spawn_text_row(commands, parent, &label, depth);
+        }
     }
 }
 

@@ -357,7 +357,14 @@ fn spawn_project_selector(
     // an opening project. Without this, the launcher window stays
     // fully blank for several minutes during a static-editor build
     // because the modal had no camera to draw on.
-    commands.spawn((ProjectSelectorRoot, Camera2d));
+    commands.spawn((
+        ProjectSelectorRoot,
+        Camera2d,
+        Camera {
+            order: 50,
+            ..default()
+        },
+    ));
 
     if let Some(pending) = pending {
         let path = pending.path.clone();

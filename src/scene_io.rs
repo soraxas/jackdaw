@@ -1114,6 +1114,8 @@ fn collect_handles_from_reflect(
             }
         }
         bevy::reflect::ReflectRef::Opaque(_) => {}
+        #[cfg(feature = "reflect_functions")]
+        bevy::reflect::ReflectRef::Function(_) => {}
     }
 }
 
