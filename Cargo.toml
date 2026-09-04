@@ -206,14 +206,15 @@ libc = "0.2"
 version = "0.19.0"
 
 [workspace.dependencies]
-bevy = { version = "0.19", features = [
+bevy = { version = "0.19", default-features = false, features = [
+    "3d",
+    "ui",
     "bevy_feathers",
-    "bevy_scene",
-    "bevy_dev_tools",
+    "https",
+    "web_asset_cache",
+    "jpeg",
+    "webp",
     "serialize",
-    "debug",
-    "bevy_remote",
-    "file_watcher",
     "reflect_documentation",
 ] }
 jackdaw_jsn = { version = "0.19.0", path = "crates/jackdaw_jsn" }
@@ -266,7 +267,7 @@ jackdaw_sdk = { version = "0.19.0", path = "crates/jackdaw_sdk" }
 jackdaw_rustc_wrapper = { version = "0.19.0", path = "crates/jackdaw_rustc_wrapper" }
 bevy_enhanced_input = "0.26"
 rfd = "0.15"
-bevy_rerecast = { git = "https://github.com/HeyPlayGames/rerecast", branch = "bevy-0-19", default-features = true }
+bevy_rerecast = { version = "0.5.0", default-features = true }
 ehttp = { version = "0.5", default-features = false, features = [
     "native-async",
     "json",

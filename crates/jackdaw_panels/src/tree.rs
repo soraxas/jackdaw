@@ -508,6 +508,21 @@ impl DockTree {
         }
     }
 
+    /// Deactivate the selected tab without removing it from the leaf.
+    pub fn deactivate(&mut self, leaf: NodeId) {
+        if let Some(DockNode::Leaf(leaf)) = self.nodes.get_mut(&leaf) {
+            leaf.active = None;
+        }
+    }
+
+    /// Return the selected tab for a leaf, if the leaf is expanded.
+    pub fn active_tab(&self, leaf: NodeId) -> Option<TabId> {
+        self.nodes
+            .get(&leaf)
+            .and_then(DockNode::as_leaf)
+            .and_then(|leaf| leaf.active)
+    }
+
     /// Move `tab` out of its current leaf and into `to` as the active
     /// tab. If the source leaf becomes empty (and isn't persistent), it
     /// is removed and the tree simplified. No-op if `tab` isn't in the
@@ -838,6 +853,17 @@ mod tests {
         // Stranger tab id from elsewhere is a no-op.
         t.set_active(root, TabId(9999));
         assert_eq!(active_window_id(&t, root), Some("b"));
+    }
+
+    #[test]
+    fn deactivate_clears_active_without_removing_tabs() {
+        let mut t = DockTree::new();
+        let root = t.set_root_leaf(leaf("root", &["a", "b"]));
+
+        t.deactivate(root);
+
+        assert_eq!(active_window_id(&t, root), None);
+        assert_eq!(window_ids(&t, root), vec!["a", "b"]);
     }
 
     #[test]

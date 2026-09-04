@@ -135,7 +135,11 @@ pub fn handle_sidebar_icon_clicks(
             continue;
         };
 
-        tree.set_active(binding.0, icon.tab_id);
+        if tree.active_tab(binding.0) == Some(icon.tab_id) {
+            tree.deactivate(binding.0);
+        } else {
+            tree.set_active(binding.0, icon.tab_id);
+        }
     }
 }
 
